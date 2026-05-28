@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .gold-text {
+            color: #facc15;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #facc15;
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #facc15, #eab308);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-gray-950 border-b border-yellow-600 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-gray-300 to-yellow-400 rounded-full flex items-center justify-center border-2 border-yellow-500 shadow-lg">
+                        <span class="text-3xl">🪔</span>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold tracking-tight gold-text">ဓမ္မပိယ</span>
+                        <p class="text-xs text-gray-400 -mt-1">ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#home" class="nav-link text-gray-300 hover:gold-text">ပင်မစာမျက်နှာ</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:gold-text">ကျောင်းအကြောင်း</a>
+                    <a href="#academic" class="nav-link text-gray-300 hover:gold-text">ပညာရေး</a>
+                    <a href="#students" class="nav-link text-gray-300 hover:gold-text">ကျောင်းသား</a>
+                    <a href="#donation" class="nav-link text-gray-300 hover:gold-text">လှူဒါန်း</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:gold-text">ဆက်သွယ်ရန်</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="document.getElementById('donation-modal').classList.remove('hidden')"
+                            class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold px-6 py-2.5 rounded-full flex items-center gap-2 transition">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <span>လှူဒါန်း</span>
+                    </button>
+                    <button class="md:hidden text-2xl" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-950 border-t border-gray-800 py-6">
+            <div class="flex flex-col gap-4 px-6 text-lg">
+                <a href="#home" class="nav-link py-2">ပင်မစာမျက်နှာ</a>
+                <a href="#about" class="nav-link py-2">ကျောင်းအကြောင်း</a>
+                <a href="#academic" class="nav-link py-2">ပညာရေး</a>
+                <a href="#students" class="nav-link py-2">ကျောင်းသား</a>
+                <a href="#donation" class="nav-link py-2">လှူဒါန်း</a>
+                <a href="#contact" class="nav-link py-2">ဆက်သွယ်ရန်</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero-bg h-screen flex items-center text-center relative">
+        <div class="max-w-5xl mx-auto px-6 z-10">
+            <div class="mb-8">
+                <span class="inline-block px-6 py-2 bg-yellow-500/10 border border-yellow-400 text-yellow-300 rounded-full text-sm mb-6">1993 တည်ထောင်ခဲ့သည်</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                ဓမ္မပိယ ဘုန်းတော်ကြီးသင်<br>
+                <span class="gold-text">ပညာရေးကျောင်း</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10">
+                ကိုယ့်ကိုယ်ကို လေးစားတတ်သော၊ ပညာတတ်သော၊ ကုသိုလ်ကောင်းမှုရှိသော ကျောင်းသားများကို ပြုစုပျိုးထောင်ပေးနေသော ကျောင်း
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#admission" 
+                   class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold text-lg px-10 py-4 rounded-2xl flex items-center justify-center gap-3 transition">
+                    ယခု အပ်နှံရန်
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#donation" 
+                   class="border-2 border-yellow-500 hover:bg-yellow-500/10 text-yellow-400 font-semibold text-lg px-10 py-4 rounded-2xl flex items-center justify-center gap-3 transition">
+                    လှူဒါန်းရန်
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-widest mb-2 gold-text">SCROLL TO EXPLORE</div>
+            <i class="fas fa-chevron-down text-3xl animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- School Highlights -->
+    <section class="py-20 bg-gray-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-4xl font-bold gold-text mx-auto inline-block">ကျောင်း၏ ထူးခြားချက်များ</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Highlight 1 -->
+                <div class="bg-gray-500 p-8 rounded-3xl card-hover border border-gray-800">
+                    <div class="w-16 h-16 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-book-open text-4xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">ပညာရေး အရည်အသွေး</h3>
+                    <p class="text-gray-400">မူလတန်းနှင့် မူလတန်းလွန် အဆင့်များတွင် ခေတ်မီသင်ရိုးညွှန်းတမ်းဖြင့် ပညာသင်ကြားပေးပါသည်။</p>
+                </div>
+                
+                <!-- Highlight 2 -->
+                <div class="bg-gray-900 p-8 rounded-3xl card-hover border border-gray-800">
+                    <div class="w-16 h-16 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-pray text-4xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">ဘုရားတရား ပျိုးထောင်ခြင်း</h3>
+                    <p class="text-gray-400">ဓမ္မပညာ၊ သီလ၊ စည်းကမ်း နှင့် ကုသိုလ်ကောင်းမှုများကို ကျောင်းသားများတွင် စိုက်ထုတ်ပျိုးထောင်ပေးပါသည်။</p>
+                </div>
+                
+                <!-- Highlight 3 -->
+                <div class="bg-gray-900 p-8 rounded-3xl card-hover border border-gray-800">
+                    <div class="w-16 h-16 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-4xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">အခမဲ့ ပညာရေး</h3>
+                    <p class="text-gray-400">ဆင်းရဲနွမ်းပါးသော ကလေးများအတွက် အခမဲ့ ပညာရေး နှင့် နေရာထိုင်ခင်း ပံ့ပိုးပေးပါသည်။</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8 gold-text">ကျောင်းအကြောင်း</h2>
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">တည်ထောင်ချိန်</h3>
+                            <p class="text-gray-400">၁၉၉၃ ခုနှစ်တွင် တည်ထောင်ခဲ့သော ကျောင်းဖြစ်ပါသည်။</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">မျှော်မှန်းချက်</h3>
+                            <p class="text-gray-400">ပညာတတ် ကုသိုလ်ရှင် လူငယ်များ မွေးထုတ်ရန်။</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">ဆရာတော်မိန့်ခွန်း</h3>
+                            <p class="italic text-gray-300">"ပညာနှင့် တရားကို တစ်သားတည်း ရရှိအောင် ကြိုးစားကြပါ။"</p>
+                            <p class="text-sm text-yellow-400 mt-2">- ဆရာတော် ဓမ္မပိယ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://picsum.photos/id/1016/800/600" 
+                         alt="School Building" 
+                         class="rounded-3xl shadow-2xl border border-yellow-500/30">
+                    <div class="absolute -bottom-6 -right-6 bg-gray-800 p-6 rounded-3xl border border-yellow-500/30">
+                        <div class="flex items-center gap-4">
+                            <div class="text-5xl">🪔</div>
+                            <div>
+                                <div class="text-3xl font-bold text-yellow-400">၃၀+</div>
+                                <div class="text-sm text-gray-400">နှစ်ကျော် အတွေ့အကြုံ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Programs -->
+    <section id="academic" class="py-20 bg-gray-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title text-4xl font-bold gold-text text-center mb-16">ပညာရေးကဏ္ဍ</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-900 p-8 rounded-3xl card-hover">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                        <span class="text-3xl">📚</span> မူလတန်း
+                    </h3>
+                    <p class="text-gray-400">အခြေခံ ပညာရေး နှင့် ဘုရားတရား အခြေခံများ</p>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-3xl card-hover">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                        <span class="text-3xl">📖</span> မူလတန်းလွန်
+                    </h3>
+                    <p class="text-gray-400">အဆင့်မြင့် ပညာရေး နှင့် အထူးဘာသာရပ်များ</p>
+                </div>
+                <div class="bg-gray-900 p-8 rounded-3xl card-hover">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                        <span class="text-3xl">⏰</span> အချိန်ဇယား
+                    </h3>
+                    <p class="text-gray-400">နေ့စဉ် ဘုရားဝတ်ပြု၊ ပညာသင်ကြား၊ လေ့ကျင့်ခန်း</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students & Teachers -->
+    <section id="students" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Students -->
+                <div>
+                    <h2 class="text-3xl font-bold gold-text mb-8">ကျောင်းသားများ</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-6 bg-gray-800 p-6 rounded-3xl">
+                            <div class="text-5xl">👦</div>
+                            <div>
+                                <h4 class="font-semibold text-xl">ကျောင်းသားဦးရေ</h4>
+                                <p class="text-3xl font-bold gold-text">၄၅၀+</p>
+                                <p class="text-sm text-gray-400">မူလတန်း နှင့် မူလတန်းလွန်</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teachers -->
+                <div>
+                    <h2 class="text-3xl font-bold gold-text mb-8">ဆရာ/ဆရာမများ</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800 p-6 rounded-3xl text-center">
+                            <div class="text-4xl mb-3">🙏</div>
+                            <div class="font-medium">၂၈ ဦး</div>
+                            <div class="text-sm text-gray-400">ဆရာအဖွဲ့</div>
+                        </div>
+                        <div class="bg-gray-800 p-6 rounded-3xl text-center">
+                            <div class="text-4xl mb-3">🤝</div>
+                            <div class="font-medium">၁၂ ဦး</div>
+                            <div class="text-sm text-gray-400">စေတနာ့ဝန်ထမ်း</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donation" class="py-20 bg-gradient-to-br from-gray-900 to-yellow-950">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-8">
+                <span class="text-6xl">🙏</span>
+            </div>
+            <h2 class="text-5xl font-bold mb-6 gold-text">ကျောင်းကို ပံ့ပိုးကူညီပါ</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-xl mx-auto">
+                သင်၏ လှူဒါန်းမှုသည် ဆင်းရဲနွမ်းပါးသော ကလေးများ၏ အနာဂတ်ကို ဖန်တီးပေးပါလိမ့်မည်။
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div onclick="alert('ဘဏ်လွှဲပြောင်း အချက်အလက်များ ပြပါမည်')" 
+                     class="bg-gray-800 hover:bg-gray-700 p-8 rounded-3xl cursor-pointer card-hover">
+                    <i class="fas fa-building text-4xl mb-6 text-yellow-400"></i>
+                    <h4 class="font-semibold">ဘဏ်လွှဲ</h4>
+                </div>
+                <div onclick="alert('KBZ Pay / Wave Money မှတစ်ဆင့် လှူဒါန်းနိုင်ပါသည်')" 
+                     class="bg-gray-800 hover:bg-gray-700 p-8 rounded-3xl cursor-pointer card-hover">
+                    <i class="fas fa-mobile-alt text-4xl mb-6 text-yellow-400"></i>
+                    <h4 class="font-semibold">မိုဘိုင်း ငွေပေး</h4>
+                </div>
+                <div onclick="alert('လိုအပ်သော ပစ္စည်းများ စာရင်း ကြည့်ရှုပါ')" 
+                     class="bg-gray-800 hover:bg-gray-700 p-8 rounded-3xl cursor-pointer card-hover">
+                    <i class="fas fa-boxes-stacked text-4xl mb-6 text-yellow-400"></i>
+                    <h4 class="font-semibold">ပစ္စည်း လှူဒါန်း</h4>
+                </div>
+            </div>
+            
+            <button onclick="document.getElementById('donation-modal').classList.remove('hidden')"
+                    class="mt-12 bg-yellow-500 text-gray-900 hover:bg-yellow-400 px-12 py-5 text-xl font-semibold rounded-3xl flex items-center gap-4 mx-auto">
+                ယခု လှူဒါန်းရန် <i class="fas fa-heart"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Gallery Teaser -->
+    <section class="py-20 bg-gray-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title text-4xl font-bold gold-text text-center mb-12">ဓာတ်ပုံများ</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://picsum.photos/id/1015/600/400" class="rounded-3xl w-full h-64 object-cover">
+                <img src="https://picsum.photos/id/133/600/400" class="rounded-3xl w-full h-64 object-cover">
+                <img src="https://picsum.photos/id/201/600/400" class="rounded-3xl w-full h-64 object-cover">
+                <img src="https://picsum.photos/id/251/600/400" class="rounded-3xl w-full h-64 object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold gold-text mb-10">ဆက်သွယ်ရန်</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <i class="fas fa-map-marker-alt text-3xl text-yellow-400 mt-1"></i>
+                            <div>
+                                <div class="font-semibold">လိပ်စာ</div>
+                                <div class="text-gray-400">ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း<br>ရန်ကုန်တိုင်း၊ မြန်မာ</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <i class="fas fa-phone text-3xl text-yellow-400 mt-1"></i>
+                            <div>
+                                <div class="font-semibold">ဖုန်း</div>
+                                <div class="text-gray-400">၀၉ ၉၅၄၁၁ ၀၆၄၈</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <i class="fas fa-envelope text-3xl text-yellow-400 mt-1"></i>
+                            <div>
+                                <div class="font-semibold">အီးမေးလ်</div>
+                                <div class="text-gray-400">dawmaymyintthu@email.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 p-8 rounded-3xl">
+                    <h3 class="text-2xl font-semibold mb-6">မက်ဆေ့ချ် ပို့ရန်</h3>
+                    <form class="space-y-6">
+                        <input type="text" placeholder="နာမည်" 
+                               class="w-full bg-gray-900 border border-gray-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-yellow-500">
+                        <input type="email" placeholder="အီးမေးလ်" 
+                               class="w-full bg-gray-900 border border-gray-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-yellow-500">
+                        <textarea placeholder="မက်ဆေ့ချ်" rows="5"
+                                  class="w-full bg-gray-900 border border-gray-700 rounded-3xl px-6 py-4 focus:outline-none focus:border-yellow-500"></textarea>
+                        <button type="button" 
+                                onclick="alert('သင့်မက်ဆေ့ချ်ကို လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။')"
+                                class="w-full bg-yellow-500 text-gray-900 py-5 rounded-2xl font-semibold text-lg">
+                            ပို့ရန်
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-br from-gray-300 to-yellow-400 rounded-full flex items-center justify-center text-4xl">
+                    🪔
+                </div>
+            </div>
+            <p class="text-gray-400">© ၁၉၉၃ - ၂၀၂၆ ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</p>
+            <p class="text-xs text-gray-500 mt-4">Built with ❤️ for the Sasana</p>
+        </div>
+    </footer>
+
+    <!-- Donation Modal -->
+    <div id="donation-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
+        <div class="bg-gray-900 rounded-3xl max-w-md w-full mx-4 p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl font-bold gold-text">လှူဒါန်းရန်</h3>
+                <button onclick="document.getElementById('donation-modal').classList.add('hidden')" 
+                        class="text-3xl text-gray-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-gray-800 p-6 rounded-2xl">
+                    <p class="font-medium mb-2">KBZ Pay / Wave Money</p>
+                    <p class="text-yellow-400 font-mono">09 95411 0648</p>
+                </div>
+                <div class="text-center text-sm text-gray-400">
+                    သို့မဟုတ် ဘဏ်အကောင့်သို့ လွှဲပြောင်းနိုင်ပါသည်။
+                </div>
+                <button onclick="alert('လှူဒါန်းမှုအတွက် ကျေးဇူးတင်ပါသည်။ သင့်ကုသိုလ်ကောင်းမှု အောင်မြင်ပါစေ။')" 
+                        class="w-full py-5 bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 font-bold text-xl rounded-2xl">
+                    လှူဒါန်းမည်
+                </button>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // ==================== SMOOTH SCROLL NAVIGATION ====================
+    function smoothScrollTo(targetId) {
+        const targetElement = document.querySelector(targetId);
+        if (!targetElement) return;
+
+        // Navbar height offset (adjust if needed)
+        const navbarHeight = 80; 
+        
+        const elementPosition = targetElement.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - navbarHeight;
+
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
+    }
+
+    // Apply smooth scroll to all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            
+            // Skip empty or just "#" links
+            if (href === '#' || href === '') return;
+
+            e.preventDefault();
+            
+            smoothScrollTo(href);
+
+            // Close mobile menu after clicking a link
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    });
+
+    // Optional: Active nav link highlighting on scroll
+    function highlightActiveSection() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        let currentSection = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (scrollY >= (sectionTop - 150)) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('text-yellow-400', 'font-semibold');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('text-yellow-400', 'font-semibold');
+            }
+        });
+    }
+
+    // Add scroll event listener for active link highlighting
+    window.addEventListener('scroll', highlightActiveSection);
+
+    // Close donation modal when clicking outside
+    const donationModal = document.getElementById('donation-modal');
+    donationModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.classList.add('hidden');
+        }
+    });
+
+    // Keyboard support (Escape key to close modal)
+    document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape" && !donationModal.classList.contains('hidden')) {
+            donationModal.classList.add('hidden');
+        }
+    });
+
+    console.log('%c✅ Smooth Scroll Navigation Implemented Successfully!', 'color: #facc15; font-size: 16px; font-weight: bold;');
+</script>
+</body>
+</html>

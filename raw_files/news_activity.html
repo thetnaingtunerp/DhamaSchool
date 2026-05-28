@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>သတင်းနှင့် လှုပ်ရှားမှုများ - ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+        }
+        
+        .gold-text {
+            color: #facc15;
+        }
+        
+        .news-card {
+            transition: all 0.4s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+        }
+        
+        .category-badge {
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-950 border-b border-yellow-600 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-gray-300 to-yellow-400 rounded-full flex items-center justify-center border-2 border-yellow-500">
+                        <span class="text-3xl">🪔</span>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold gold-text">ဓမ္မပိယ</span>
+                        <p class="text-xs text-gray-400 -mt-1">ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-gray-300 hover:gold-text">ပင်မစာမျက်နှာ</a>
+                    <a href="index.html#about" class="nav-link text-gray-300 hover:gold-text">ကျောင်းအကြောင်း</a>
+                    <a href="index.html#academic" class="nav-link text-gray-300 hover:gold-text">ပညာရေး</a>
+                    <a href="gallery.html" class="nav-link text-gray-300 hover:gold-text">ဓာတ်ပုံများ</a>
+                    <a href="#" class="nav-link text-yellow-400 font-semibold">သတင်းနှင့် လှုပ်ရှားမှုများ</a>
+                    <a href="index.html#donation" class="nav-link text-gray-300 hover:gold-text">လှူဒါန်း</a>
+                </div>
+
+                <a href="index.html" 
+                   class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold px-6 py-2.5 rounded-full text-sm">
+                    ပင်မစာမျက်နှာ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-gray-900 via-black to-gray-900 py-24 text-center relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <h1 class="text-5xl md:text-6xl font-bold gold-text mb-6">သတင်းနှင့် လှုပ်ရှားမှုများ</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                ကျောင်းတွင်း နောက်ဆုံးရသတင်းများ၊ ဘာသာရေး အခမ်းအနားများနှင့် ပညာရေး လှုပ်ရှားမှုများ
+            </p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <div class="flex flex-wrap gap-3 justify-center mb-10" id="category-tabs">
+            <button onclick="filterCategory('all')" class="active-tab px-6 py-3 rounded-full bg-yellow-500 text-gray-900 font-medium">အားလုံး</button>
+            <button onclick="filterCategory('announcement')" class="px-6 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">ကျောင်းကြေညာချက်များ</button>
+            <button onclick="filterCategory('religious')" class="px-6 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">ဘာသာရေး ပွဲတော်များ</button>
+            <button onclick="filterCategory('education')" class="px-6 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">ပညာရေး လှုပ်ရှားမှုများ</button>
+            <button onclick="filterCategory('community')" class="px-6 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">လူမှုကူညီရေး</button>
+        </div>
+
+        <!-- News Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="news-grid">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- News Detail Modal -->
+    <div id="news-modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[100] p-4">
+        <div class="bg-gray-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-auto">
+            <div class="sticky top-0 bg-gray-900 border-b border-gray-700 px-8 py-4 flex justify-between items-center">
+                <h3 id="modal-title" class="text-2xl font-bold gold-text"></h3>
+                <button onclick="closeModal()" class="text-4xl text-gray-400 hover:text-white">×</button>
+            </div>
+            <div class="p-8" id="modal-content">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-400">© ၁၉၉၃ - ၂၀၂၆ ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</p>
+        </div>
+    </footer>
+
+    <script>
+        const newsItems = [
+            {
+                id: 1,
+                category: "religious",
+                title: "၂၀၂၆ ကထိန်ပွဲတော် ကျင်းပမည်",
+                date: "၂၀၂၆ မေ ၂၅",
+                image: "https://picsum.photos/id/133/800/500",
+                excerpt: "ကထိန်သင်္ကန်း လှူဒါန်းပွဲကို မေ ၃၀ ရက်နေ့တွင် ကျင်းပမည်ဖြစ်ပါသည်။",
+                content: "ဓမ္မပိယ ကျောင်းတိုက်တွင် နှစ်စဉ်ကျင်းပလေ့ရှိသော ကထိန်ပွဲတော်ကို ယခုနှစ်တွင် မေ ၃၀ ရက်နေ့တွင် ကျင်းပမည်ဖြစ်ပါသည်။ မိဘများ၊ အလှူရှင်များနှင့် ကျောင်းသားမိသားစုများ အားလုံး ပါဝင်ကူညီပေးပါရန် ဖိတ်ခေါ်အပ်ပါသည်။"
+            },
+            {
+                id: 2,
+                category: "announcement",
+                title: "၂၀၂၆-၂၀၂၇ ပညာသင်နှစ် ကျောင်းအပ်နှံချိန်",
+                date: "၂၀၂၆ မေ ၂၀",
+                image: "https://picsum.photos/id/201/800/500",
+                excerpt: "ယခုနှစ် ကျောင်းအပ်နှံရန် ဇွန်လ ၁ ရက်မှ စတင်ပါမည်။",
+                content: "၂၀၂၆-၂၀၂၇ ပညာသင်နှစ်အတွက် ကျောင်းအပ်နှံလျှောက်ထားမှုကို ဇွန်လ ၁ ရက်နေ့မှ စတင်လက်ခံပါမည်။ အသေးစိတ်အချက်အလက်များကို ကျောင်းရုံးတွင် စုံစမ်းနိုင်ပါသည်။"
+            },
+            {
+                id: 3,
+                category: "education",
+                title: "စာမေးပွဲ ရလဒ်များ ထုတ်ပြန်",
+                date: "၂၀၂၆ မေ ၁၅",
+                image: "https://picsum.photos/id/251/800/500",
+                excerpt: "၂၀၂၆ ပထမ သုံးလပတ် စာမေးပွဲ ရလဒ်များကို ယနေ့ ထုတ်ပြန်လိုက်ပါသည်။",
+                content: "ကျောင်းသားအားလုံး၏ စာမေးပွဲရလဒ်များကို ကျောင်းဝက်ဘ်ဆိုက်နှင့် သတင်းဘုတ်တွင် တင်ပြထားပါသည်။ ထူးချွန်ဆုများလည်း ချီးမြှင့်ခဲ့ပါသည်။"
+            },
+            {
+                id: 4,
+                category: "community",
+                title: "သန့်ရှင်းရေး လှုပ်ရှားမှု ကျင်းပ",
+                date: "၂၀၂၆ မေ ၁၀",
+                image: "https://picsum.photos/id/180/800/500",
+                excerpt: "ကျောင်းပတ်ဝန်းကျင် သန့်ရှင်းရေး လှုပ်ရှားမှုကို ကျောင်းသားများနှင့် ဆရာများ ပူးပေါင်း ဆောင်ရွက်ခဲ့ပါသည်။",
+                content: "မေ ၁၀ ရက်နေ့တွင် ကျောင်းနယ်မြေတစ်ဝိုက် သန့်ရှင်းရေး လုပ်ငန်းစဉ်ကို အောင်မြင်စွာ ဆောင်ရွက်ခဲ့ပါသည်။"
+            },
+            {
+                id: 5,
+                category: "religious",
+                title: "ဗုဒ္ဓပူဇနိယ အခမ်းအနား",
+                date: "၂၀၂၆ ဧပြီ ၂၈",
+                image: "https://picsum.photos/id/133/800/500",
+                excerpt: "ဗုဒ္ဓရုပ်ပွားတော်ကို ပူဇော်ခြင်း အခမ်းအနားကို ကျင်းပခဲ့ပါသည်။",
+                content: "ကျောင်းသားများနှင့် ဆရာများ ပူးပေါင်း၍ ဗုဒ္ဓပူဇနိယ အခမ်းအနားကို ဂုဏ်ပြုကျင်းပခဲ့ပါသည်။"
+            }
+        ];
+
+        function createNewsCard(item) {
+            return `
+                <div class="news-card bg-gray-800 rounded-3xl overflow-hidden cursor-pointer" onclick="openNewsModal(${item.id})">
+                    <img src="${item.image}" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="category-badge px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400">
+                                ${getCategoryLabel(item.category)}
+                            </span>
+                            <span class="text-xs text-gray-400">${item.date}</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 line-clamp-2">${item.title}</h3>
+                        <p class="text-gray-400 text-sm line-clamp-3">${item.excerpt}</p>
+                        <div class="mt-4 text-yellow-400 text-sm font-medium flex items-center gap-2">
+                            ဆက်ဖတ်ရန် <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCategoryLabel(category) {
+            switch(category) {
+                case 'religious': return 'ဘာသာရေး';
+                case 'announcement': return 'ကြေညာချက်';
+                case 'education': return 'ပညာရေး';
+                case 'community': return 'လူမှု';
+                default: return 'သတင်း';
+            }
+        }
+
+        function renderNews(filteredItems = newsItems) {
+            const grid = document.getElementById('news-grid');
+            grid.innerHTML = filteredItems.map(item => createNewsCard(item)).join('');
+        }
+
+        function filterCategory(category) {
+            const buttons = document.querySelectorAll('#category-tabs button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active-tab', 'bg-yellow-500', 'text-gray-900');
+            });
+            
+            if (category === 'all') {
+                buttons[0].classList.add('active-tab', 'bg-yellow-500', 'text-gray-900');
+                renderNews();
+            } else {
+                const filtered = newsItems.filter(item => item.category === category);
+                renderNews(filtered);
+            }
+        }
+
+        function openNewsModal(id) {
+            const item = newsItems.find(n => n.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-content').innerHTML = `
+                <img src="${item.image}" class="w-full rounded-2xl mb-6">
+                <p class="text-gray-400 mb-4">${item.date}</p>
+                <div class="prose prose-invert max-w-none">
+                    <p class="text-lg leading-relaxed">${item.content}</p>
+                </div>
+                <div class="mt-8 pt-6 border-t border-gray-700 text-sm text-gray-400">
+                    ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း
+                </div>
+            `;
+            document.getElementById('news-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('news-modal').classList.add('hidden');
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        // Initialize
+        renderNews();
+    </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဓာတ်ပုံနှင့် ဗီဒီယိုများ - ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+        }
+        
+        .gallery-img {
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+        }
+        
+        .gold-text {
+            color: #facc15;
+        }
+        
+        .modal {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-950 border-b border-yellow-600 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-gray-300 to-yellow-400 rounded-full flex items-center justify-center border-2 border-yellow-500">
+                        <span class="text-3xl">🪔</span>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold gold-text">ဓမ္မပိယ</span>
+                        <p class="text-xs text-gray-400 -mt-1">ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-gray-300 hover:gold-text">ပင်မစာမျက်နှာ</a>
+                    <a href="index.html#about" class="nav-link text-gray-300 hover:gold-text">ကျောင်းအကြောင်း</a>
+                    <a href="index.html#academic" class="nav-link text-gray-300 hover:gold-text">ပညာရေး</a>
+                    <a href="#" class="nav-link text-yellow-400 font-semibold">ဓာတ်ပုံများ</a>
+                    <a href="index.html#donation" class="nav-link text-gray-300 hover:gold-text">လှူဒါန်း</a>
+                </div>
+
+                <a href="index.html" 
+                   class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold px-6 py-2.5 rounded-full text-sm">
+                    ပင်မစာမျက်နှာ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-gray-900 to-black py-24 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1015/2000/1200')] opacity-20 bg-cover bg-center"></div>
+        <div class="relative max-w-4xl mx-auto px-6">
+            <h1 class="text-5xl md:text-6xl font-bold gold-text mb-6">မှတ်တမ်းဓာတ်ပုံနှင့် ဗီဒီယိုများ</h1>
+            <p class="text-xl text-gray-300">ကျောင်းဘဝ၊ ပွဲလမ်းသဘင်များ၊ ဘုရားပွဲတော်များနှင့် လှူဒါန်းရုပ်ရှင်များ</p>
+        </div>
+    </section>
+
+    <!-- Gallery Categories -->
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="flex flex-wrap gap-3 justify-center mb-12" id="category-tabs">
+            <button onclick="filterCategory('all')" class="active-tab px-8 py-3 rounded-full bg-yellow-500 text-gray-900 font-semibold">အားလုံး</button>
+            <button onclick="filterCategory('photo')" class="px-8 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">ဓာတ်ပုံများ</button>
+            <button onclick="filterCategory('video')" class="px-8 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">ဗီဒီယိုများ</button>
+            <button onclick="filterCategory('activity')" class="px-8 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">ကျောင်းလှုပ်ရှားမှုများ</button>
+            <button onclick="filterCategory('donation')" class="px-8 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">အလှူဒါန်း</button>
+            <button onclick="filterCategory('ceremony')" class="px-8 py-3 rounded-full border border-gray-600 hover:border-yellow-500 transition">အခမ်းအနားများ</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-grid">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Image/Video Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-[100] p-4">
+        <div class="relative max-w-5xl w-full">
+            <button onclick="closeModal()" 
+                    class="absolute -top-12 right-0 text-white text-4xl hover:text-yellow-400">✕</button>
+            
+            <div id="modal-content" class="rounded-3xl overflow-hidden">
+                <!-- Dynamic content loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-400">© ၁၉၉၃ - ၂၀၂၆ ဓမ္မပိယ ဘုန်းတော်ကြီးသင် ပညာရေးကျောင်း</p>
+            <p class="text-xs text-gray-500 mt-3">All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        const galleryItems = [
+            { type: "photo", category: "activity", src: "https://picsum.photos/id/1015/800/600", title: "ကျောင်းဆောက်လုပ်ရေး အခမ်းအနား" },
+            { type: "photo", category: "ceremony", src: "https://picsum.photos/id/133/800/600", title: "ကထိန်ပွဲတော်" },
+            { type: "photo", category: "donation", src: "https://picsum.photos/id/201/800/600", title: "စာအုပ်လှူဒါန်း" },
+            { type: "photo", category: "activity", src: "https://picsum.photos/id/251/800/600", title: "ကျောင်းသားများ လေ့ကျင့်ခန်း" },
+            { type: "photo", category: "ceremony", src: "https://picsum.photos/id/180/800/600", title: "ဗုဒ္ဓပူဇနိယ အခမ်းအနား" },
+            { type: "photo", category: "activity", src: "https://picsum.photos/id/237/800/600", title: "သန့်ရှင်းရေး လှုပ်ရှားမှု" },
+            
+            { type: "video", category: "ceremony", src: "https://www.youtube.com/embed/dQw4w9wgxcq", title: "ကထိန်ပွဲတော် မှတ်တမ်း" },
+            { type: "video", category: "activity", src: "https://www.youtube.com/embed/3tmd-ClpJxA", title: "ကျောင်းသားများ အားကစား" },
+            { type: "video", category: "donation", src: "https://www.youtube.com/embed/9YfK3c9z0qQ", title: "လှူဒါန်းမှု အခမ်းအနား" }
+        ];
+
+        function createGalleryItem(item) {
+            if (item.type === "photo") {
+                return `
+                    <div class="gallery-item bg-gray-800 rounded-3xl overflow-hidden cursor-pointer" data-category="${item.category}">
+                        <img src="${item.src}" 
+                             class="gallery-img w-full h-64 object-cover"
+                             onclick="openImageModal('${item.src}', '${item.title}')">
+                        <div class="p-4">
+                            <h4 class="font-medium text-gray-200">${item.title}</h4>
+                        </div>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="gallery-item bg-gray-800 rounded-3xl overflow-hidden cursor-pointer" data-category="${item.category}">
+                        <div class="relative">
+                            <img src="https://picsum.photos/id/1015/800/600" 
+                                 class="gallery-img w-full h-64 object-cover">
+                            <div class="absolute inset-0 flex items-center justify-center bg-black/40">
+                                <i class="fas fa-play-circle text-6xl text-yellow-400"></i>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-medium text-gray-200">${item.title}</h4>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderGallery(filteredItems = galleryItems) {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = filteredItems.map(item => createGalleryItem(item)).join('');
+        }
+
+        function filterCategory(category) {
+            const buttons = document.querySelectorAll('#category-tabs button');
+            buttons.forEach(btn => btn.classList.remove('active-tab', 'bg-yellow-500', 'text-gray-900'));
+            
+            if (category === 'all') {
+                buttons[0].classList.add('active-tab', 'bg-yellow-500', 'text-gray-900');
+                renderGallery();
+            } else {
+                const filtered = galleryItems.filter(item => item.category === category);
+                renderGallery(filtered);
+            }
+        }
+
+        function openImageModal(src, title) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <img src="${src}" class="w-full rounded-3xl" alt="${title}">
+                <div class="text-center mt-4">
+                    <h3 class="text-2xl font-semibold gold-text">${title}</h3>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        // Initialize Gallery
+        renderGallery();
+    </script>
+</body>
+</html>
